@@ -1,0 +1,89 @@
+{% extends "shared/layout.html" %}
+{% block title %}My Route{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex align-items-start justify-content-between mb-3">
+    <div>
+      <h1 class="h3 mb-0">My Route</h1>
+      <div class="text-muted">Route: {{ r.route_code }} · Status: {{ r.status }} · Estimated distance: {{ r.total_distance_km or '-' }} km</div>
+    </div>
+    <div class="text-muted small">Algorithm: {{ r.algorithm }}</div>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-body">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <div class="fw-semibold">Route map</div>
+        <div class="text-muted small">Stops: {{ stops|length }}</div>
+      </div>
+      <div id="collectorRouteMap" class="map-box" style="height: 360px;"></div>
+      <div class="text-muted small mt-2">Line shows depot → stops (approx). Use table to collect each stop.</div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Bin</th>
+            <th>Location</th>
+            <th>Fill</th>
+            <th>Status</th>
+            <th>Stop</th>
+            <th class="text-end">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in stops %}
+            <tr>
+              <td class="text-muted">{{ s.seq }}</td>
+              <td class="fw-semibold">{{ s.bin.bin_code }}</td>
+              <td>{{ s.bin.location_name }}</td>
+              <td>{{ s.bin.fill_level }}%</td>
+              <td><span class="badge text-bg-secondary">{{ s.bin.status }}</span></td>
+              <td><span class="badge text-bg-secondary">{{ s.status }}</span></td>
+              <td class="text-end">
+                {% if s.status != 'collected' %}
+                  <a class="btn btn-sm btn-success" href="{{ url_for('collector.collect_stop', stop_id=s.id) }}" onclick="return confirm('Mark collected and empty bin?')">Collect</a>
+                {% else %}
+                  <span class="text-muted small">Done</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const stops = {{ stops_points|tojson }};
+    const map = L.map('collectorRouteMap').setView([51.5074, -0.1278], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const points = [];
+    stops.forEach(s => {
+      points.push([s.lat, s.lon]);
+      const color = s.status === "collected" ? "#16a34a" : "#0f7b6c";
+      L.circleMarker([s.lat, s.lon], {radius: 7, color}).addTo(map)
+        .bindPopup(`<b>${s.seq}. ${s.bin_code}</b><br>Bin: ${s.fill_level}% (${s.bin_status})<br>Stop: ${s.status}`);
+    });
+
+    if (points.length) {
+      const line = L.polyline(points, {color: '#0f7b6c'}).addTo(map);
+      map.fitBounds(line.getBounds().pad(0.2));
+    }
+  </script>
+{% endblock %}

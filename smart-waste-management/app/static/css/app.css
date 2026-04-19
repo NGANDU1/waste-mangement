@@ -1,0 +1,95 @@
+:root{
+  /* Smart Collection theme */
+  --sw-primary: #0b5b50;
+  --sw-primary-2: #0f7b6c;
+  --sw-accent: #16a34a;
+  --sw-bg: #f4fbf7;
+  --sw-surface: #ffffff;
+  --sw-ink: #0f172a;
+  --sw-muted: #475569;
+  --sw-border: rgba(2, 6, 23, .10);
+
+  /* Back-compat aliases */
+  --app-green: var(--sw-primary-2);
+  --app-green-dark: var(--sw-primary);
+  --app-accent: #a7f3d0;
+  --app-bg: var(--sw-bg);
+  --app-ink: var(--sw-ink);
+  --app-muted: var(--sw-muted);
+
+  /* Bootstrap theme overrides */
+  --bs-primary: var(--sw-primary);
+  --bs-primary-rgb: 11, 91, 80;
+  --bs-success: var(--sw-accent);
+  --bs-success-rgb: 22, 163, 74;
+  --bs-body-bg: var(--sw-bg);
+  --bs-body-color: var(--sw-ink);
+  --bs-link-color: var(--sw-primary-2);
+  --bs-link-color-rgb: 15, 123, 108;
+  --bs-link-hover-color: var(--sw-primary);
+  --bs-border-color: var(--sw-border);
+}
+
+.bg-app{
+  background:
+    radial-gradient(1200px 600px at 15% 0%, rgba(15,123,108,.14), transparent 55%),
+    radial-gradient(900px 520px at 88% 10%, rgba(22,163,74,.10), transparent 60%),
+    var(--sw-bg);
+  color: var(--sw-ink);
+}
+
+.app-nav{
+  background: linear-gradient(90deg, var(--app-green-dark), var(--app-green));
+}
+
+.navbar .nav-link{ opacity:.95; }
+.navbar .nav-link:hover{ opacity:1; }
+
+.hero{
+  background: radial-gradient(900px 420px at 25% 10%, rgba(167,243,208,.55), transparent 55%),
+              radial-gradient(700px 420px at 85% 20%, rgba(14,165,233,.22), transparent 60%),
+              linear-gradient(135deg, rgba(11,91,80,.08), rgba(15,123,108,.06));
+  border: 1px solid rgba(2,6,23,.06);
+  border-radius: 18px;
+}
+
+.shadow-soft{ box-shadow: 0 10px 30px rgba(2,6,23,.08); }
+
+.stat-card{
+  border: 0;
+  border-left: 5px solid var(--app-green);
+}
+
+.badge-status-empty{background:#0ea5e9;}
+.badge-status-moderate{background:#f59e0b;}
+.badge-status-full{background:#ef4444;}
+.badge-status-overflow{background:#7c3aed;}
+
+.map-box{
+  height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.kpi{
+  border: 1px solid rgba(2,6,23,.06);
+  border-radius: 16px;
+}
+
+.kpi .icon{
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display:flex; align-items:center; justify-content:center;
+  background: rgba(15,123,108,.12);
+  color: var(--app-green-dark);
+}
+
+canvas{
+  max-width: 100%;
+}
+
+.app-footer{
+  background: rgba(255,255,255,.60);
+  border-top: 1px solid var(--sw-border);
+  backdrop-filter: blur(8px);
+}
